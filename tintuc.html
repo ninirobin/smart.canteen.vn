@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tin tức | Smart Canteen</title>
+
+<meta name="description" content="Smart Canteen - Giải pháp quản lý căn tin thông minh, giúp sinh viên đặt món trước, thanh toán trực tuyến và hỗ trợ nhà trường chuyển đổi số.">
+
+<meta name="keywords" content="Smart Canteen, căn tin thông minh, đặt món online, ERP căn tin, thanh toán QR">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Be Vietnam Pro',sans-serif;
+}
+
+body{
+background:#FFFDF5;
+color:#4E4637;
+line-height:1.8;
+}
+
+/*================ HEADER ================*/
+
+header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:20px 80px;
+
+background:#fff;
+
+box-shadow:0 3px 15px rgba(0,0,0,.08);
+
+position:sticky;
+top:0;
+z-index:999;
+
+}
+
+.logo{
+
+display:flex;
+align-items:center;
+gap:15px;
+
+font-size:28px;
+font-weight:800;
+
+color:#000;
+
+}
+
+.logo-icon{
+
+width:60px;
+height:60px;
+
+background:#FFC107;
+
+border-radius:18px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+font-size:30px;
+font-weight:900;
+
+color:#222;
+
+box-shadow:0 10px 25px rgba(255,193,7,.45);
+
+}
+
+nav a{
+
+text-decoration:none;
+
+margin-left:30px;
+
+font-weight:600;
+
+color:#555;
+
+transition:.3s;
+
+}
+
+nav a:hover{
+
+color:#E0A300;
+
+}
+
+/*================ HERO ================*/
+
+.hero{
+
+height:600px;
+
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url("https://i.postimg.cc/XYV9BtRV/1784106406834-1112955856111828322-1112955856111828322-6c630c4cc31bd5a57c9ce4075aefcb08.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+text-align:center;
+
+padding:40px;
+
+}
+
+.hero-content{
+
+max-width:950px;
+
+}
+
+.hero h1{
+
+font-size:68px;
+
+font-weight:800;
+
+color:white;
+
+line-height:1.2;
+
+margin-bottom:30px;
+
+}
+
+.hero p{
+
+font-size:24px;
+
+color:white;
+
+margin-bottom:40px;
+
+}
+
+.btn{
+
+display:inline-block;
+
+padding:18px 45px;
+
+background:#FFD34D;
+
+color:#6A4800;
+
+border-radius:50px;
+
+text-decoration:none;
+
+font-weight:700;
+
+transition:.3s;
+
+}
+
+.btn:hover{
+
+transform:translateY(-5px);
+
+box-shadow:0 10px 25px rgba(0,0,0,.2);
+
+}
+
+/*================ CONTENT ================*/
+
+.container{
+
+width:1200px;
+max-width:95%;
+
+margin:auto;
+
+}
+
+.article{
+
+padding:80px 0;
+
+}
+
+.article h2{
+
+font-size:42px;
+
+color:#D49400;
+
+margin-bottom:25px;
+
+}
+
+.article h3{
+
+font-size:30px;
+
+margin-top:50px;
+
+margin-bottom:20px;
+
+color:#E5A300;
+
+}
+
+.article p{
+
+font-size:18px;
+
+margin-bottom:22px;
+
+text-align:justify;
+
+}
+
+.article img{
+
+width:100%;
+
+border-radius:22px;
+
+margin:35px 0;
+
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+}
+
+.toc{
+
+background:white;
+
+padding:35px;
+
+border-radius:22px;
+
+box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+border-left:8px solid #FFD34D;
+
+margin-bottom:60px;
+
+}
+
+.toc h3{
+
+margin-top:0;
+
+}
+
+.toc li{
+
+margin:12px 0;
+
+}
+
+.highlight{
+
+background:#FFF7D6;
+
+padding:35px;
+
+border-radius:22px;
+
+margin:45px 0;
+
+border:2px solid #FFE08A;
+
+}
+
+footer{
+
+margin-top:80px;
+
+background:#C9981A;
+
+color:white;
+
+text-align:center;
+
+padding:28px;
+
+}
+
+@media(max-width:900px){
+
+header{
+
+flex-direction:column;
+
+padding:20px;
+
+}
+
+nav{
+
+margin-top:15px;
+
+}
+
+nav a{
+
+display:inline-block;
+
+margin:8px;
+
+}
+
+.hero{
+
+height:auto;
+
+padding:120px 20px;
+
+}
+
+.hero h1{
+
+font-size:42px;
+
+}
+
+.hero p{
+
+font-size:18px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+
+<div class="logo-icon">
+SC
+</div>
+
+<span>Smart Canteen</span>
+
+</div>
+
+<nav>
+
+<a href="index.html">Trang chủ</a>
+
+<a href="gioithieu.html">Giới thiệu</a>
+
+<a href="tinhnang.html">Tính năng</a>
+
+<a href="tintuc.html">Bài viết </a>
+
+<a href="LH.html">Liên hệ</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>
+Smart Canteen<br>
+Giải pháp quản lý căn tin thông minh
+</h1>
+
+<p>
+Đặt món trước - Thanh toán trực tuyến - Chuyển đổi số căn tin trường học
+</p>
+
+<a href="index.html" class="btn">
+Khám phá ngay
+</a>
+
+</div>
+
+</section>
+
+<div class="container">
+
+<section class="article">
+
+<div class="toc">
+
+<h3>Mục lục bài viết</h3>
+
+<ol>
+
+<li>Smart Canteen – Giải pháp quản lý căn tin thông minh dành cho trường đại học và cao đẳng</li>
+
+<li>Vì sao Smart Canteen phù hợp với các trường đại học và cao đẳng?</li>
+
+<li>Lợi ích cho nhà trường, đơn vị vận hành và sinh viên</li>
+
+</ol>
+
+</div>
+
+<h2>Smart Canteen – Giải pháp quản lý căn tin thông minh dành cho trường đại học và cao đẳng?</h2>
+
+<p>
+
+Mỗi ngày, căn tin tại các trường đại học và cao đẳng phục vụ hàng trăm đến hàng nghìn sinh viên. Tuy nhiên, việc gọi món trực tiếp, thanh toán bằng tiền mặt và quản lý doanh thu theo phương pháp truyền thống thường dẫn đến tình trạng ùn tắc vào giờ cao điểm, khó kiểm soát dữ liệu và mất nhiều thời gian trong quá trình vận hành.
+
+</p>
+Khi các cơ sở giáo dục đang từng bước chuyển đổi số, việc xây dựng một mô hình căn tin thông minh không chỉ nâng cao trải nghiệm cho sinh viên mà còn giúp nhà trường quản lý hiệu quả hơn.Smart Canteen là giải pháp được phát triển để đáp ứng nhu cầu đó
+<p>
+
+
+
+</p>
+
+<img src="https://vft.vn/wp-content/uploads/2025/03/giai-phap-canteen-thong-minh-900x600.jpeg" >
+
+<div class="highlight">
+
+<h3>
+Smart Canteen mang đến những giá trị gì cho trường đại học và cao đẳng?
+</h3>
+
+
+</div>
+<!-- ================= THỰC TRẠNG ================= -->
+
+<h3>Đặt món trước ngay trên ứng dụng</h3>
+
+<p>
+Sinh viên có thể xem thực đơn, lựa chọn món ăn và đặt trước ngay trên điện thoại. Điều này giúp giảm thời gian chờ đợi, đặc biệt trong các khung giờ cao điểm.
+</p>
+
+<h3>Thanh toán không tiền mặt</h3>
+<p>
+Ứng dụng hỗ trợ nhiều phương thức thanh toán điện tử, góp phần xây dựng môi trường học đường hiện đại và hạn chế việc sử dụng tiền mặt trong khuôn viên trường.
+</p>
+<h3>Quản lý căn tin tập trung</h3>
+<p>
+<br>Nhà trường và đơn vị vận hành có thể theo dõi:  </br>
+<br>●Lượng đơn hàng theo ngày </br>
+<br>●Doanh thu từng quầy </br>
+<br>●Món ăn được lựa chọn nhiều </br>
+<br>●Báo cáo giao dịch theo thời gian thực </br>
+<br>●Hiệu quả hoạt động của từng khu vực căn tin </br>
+
+<h3>Quản lý thực đơn linh hoạt</h3>
+<p> Đơn vị kinh doanh dễ dàng cập nhật món ăn, giá bán, chương trình ưu đãi hoặc thông báo hết món ngay trên hệ thống mà không cần in lại bảng menu. </p>
+
+<h3>Dữ liệu minh bạch, dễ đối soát</h3>
+<p> Toàn bộ giao dịch được lưu trữ trên hệ thống, giúp giảm sai sót trong quá trình thống kê và hỗ trợ công tác quản lý tài chính hiệu quả hơn.</p>
+
+<img src="https://images2.thanhnien.vn/zoom/686_429/528068263637045248/2023/7/14/truong-nguyenx-thuong-hien-168933233582346441759-40-0-640-960-crop-1689336456943119913931.jpg">
+
+
+<!-- ================= LỢI ÍCH SINH VIÊN ================= -->
+
+<h2>Vì sao Smart Canteen phù hợp với các trường đại học và cao đẳng?</h2>
+
+<p>
+
+Khác với mô hình căn tin truyền thống, Smart Canteen được thiết kế để đáp ứng nhu cầu vận hành của các cơ sở giáo dục có số lượng sinh viên lớn.
+
+</p>
+<p> Hệ thống có khả năng mở rộng theo quy mô và hỗ trợ nhiều quầy hàng hoạt động trên cùng một nền tảng. </p>
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNvv9OKrjXThXjAc4EAcNK4vgr1GGLgaO9S91N7ttYKymPdPXOEnG5E0Q&s=10">
+
+<div class="highlight">
+
+<h3>Giải pháp phù hợp với:</h3>
+
+<ul style="padding-left:25px;font-size:18px;line-height:2;">
+
+<li>Trường đại học công lập và tư thục.</li>
+
+<li>Trường cao đẳng.</li>
+
+<li>Học viện</li>
+
+<li>Ký túc xá có khu dịch vụ ăn uống</li>
+
+<li>Khu food court trong khuôn viên trường.</li>
+
+</ul>
+
+</div>
+
+<!-- ================= LỢI ÍCH CĂNG TIN ================= -->
+
+<h2>Lợi ích cho nhà trường, đơn vị vận hành và sinh viên</h2>
+
+<div class="highlight">
+
+<h3>Đối với nhà trường</h3>
+
+<ul style="padding-left:25px;font-size:18px;line-height:2;">
+
+<li>Hỗ trợ lộ trình chuyển đổi số</li>
+
+<li>Quản lý hoạt động căn tin minh bạch</li>
+
+<li>Dễ dàng theo dõi báo cáo và thống kê.</li>
+
+<li>Nâng cao chất lượng dịch vụ dành cho sinh viên</li>
+</ul>
+
+</div>
+
+<div class="highlight">
+
+<h3>Đối với đơn vị kinh doanh căn tin</h3>
+
+<ul style="padding-left:25px;font-size:18px;line-height:2;">
+
+<li>Tiếp nhận đơn hàng nhanh chóng</li>
+
+<li>Giảm thời gian phục vụ vào giờ cao điểm</li>
+
+<li>Quản lý doanh thu và đơn hàng hiệu quả</li>
+
+<li>Dễ dàng cập nhật thực đơn và chương trình khuyến mãi</li>
+</ul>
+
+</div>
+
+<div class="highlight">
+
+<h3>Đối với sinh viên</h3>
+
+<ul style="padding-left:25px;font-size:18px;line-height:2;">
+
+<li>Đặt món mọi lúc, mọi nơi</li>
+
+<li>Thanh toán nhanh bằng điện thoại</li>
+
+<li>Giảm thời gian xếp hàng</li>
+
+<li>Chủ động lựa chọn món ăn theo nhu cầu</li>
+</ul>
+
+</div>
+
+
+
+<!-- ================= LỢI ÍCH NHÀ TRƯỜNG ================= -->
+
+
+
+<p>
+Hãy hình dung một khu căn tin nơi sinh viên chỉ cần vài thao tác trên điện thoại để đặt món và thanh toán trước khi đến nhận đồ ăn.
+</p>
+
+<p>
+Các quầy phục vụ hoạt động trật tự hơn, thời gian chờ được rút ngắn và nhà trường có thể theo dõi dữ liệu vận hành theo thời gian thực. Đơn vị kinh doanh cũng dễ dàng quản lý doanh thu, tối ưu nhân sự và nâng cao chất lượng phục vụ.
+</p>
+
+<p>
+Smart Canteen không chỉ là một ứng dụng đặt món mà còn là giải pháp góp phần xây dựng mô hình căn tin thông minh, phù hợp với định hướng chuyển đổi số của các trường đại học và cao đẳng.
+</p>
+
+<img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1400" alt="Smart Campus">
+
+<div class="highlight">
+
+<h3>Nếu trường đại học hoặc cao đẳng của bạn đang tìm kiếm một giải pháp hiện đại để nâng cao hiệu quả quản lý căn tin và cải thiện trải nghiệm của sinh viên, Smart Canteen là lựa chọn đáng cân nhắc</h3>
+
+<p>
+<br> Đăng ký tư vấn hoặc yêu cầu demo để:</br>
+<br>●Trải nghiệm hệ thống thực tế.</br>
+<br>●Đánh giá khả năng triển khai theo quy mô trường.</br>
+<br>●Nhận tư vấn giải pháp phù hợp với mô hình vận hành.</br>
+<br>●Xây dựng lộ trình triển khai căn tin thông minh hiệu quả.</br>
+<br>Smart Canteen đồng hành cùng các trường đại học và cao đẳng trong hành trình chuyển đổi số, mang đến một môi trường học tập hiện đại, tiện lợi và tối ưu cho cả nhà trường, đơn vị vận hành và sinh viên.</br>
+
+</p>
+
+</div>
+
+<!-- ================= FAQ ================= -->
+
+<h2>Câu hỏi thường gặp (FAQ)</h2>
+
+<div class="highlight">
+
+<h3>1. Smart Canteen là gì?</h3>
+
+<p>
+
+Smart Canteen là nền tảng quản lý căn tin thông minh cho phép sinh viên đặt món trước, thanh toán trực tuyến và theo dõi đơn hàng ngay trên điện thoại.
+
+</p>
+
+<h3>2. Sinh viên có cần thanh toán online không?</h3>
+
+<p>
+
+Không bắt buộc. Người dùng có thể lựa chọn thanh toán trực tuyến hoặc thanh toán khi nhận món tùy theo nhu cầu.
+
+</p>
+
+<h3>3. Nhà trường nhận được lợi ích gì?</h3>
+
+<p>
+
+Nhà trường có thể theo dõi doanh thu, quản lý hoạt động căn tin, kiểm soát chất lượng dịch vụ và hỗ trợ quá trình chuyển đổi số.
+
+</p>
+
+<h3>4. Căn tin có cần đầu tư nhiều thiết bị?</h3>
+
+<p>
+
+Không. Hệ thống hoạt động trên website quản lý và các thiết bị phổ biến như máy tính, máy tính bảng hoặc điện thoại.
+
+</p>
+
+<h3>5. Smart Canteen phù hợp với đơn vị nào?</h3>
+
+<p>
+
+Giải pháp phù hợp cho trường đại học, cao đẳng, THPT, bệnh viện, doanh nghiệp và các khu công nghiệp có bếp ăn tập trung.
+
+</p>
+
+</div>
+
+<!-- ================= CTA ================= -->
+
+<section style="margin-top:80px;background:linear-gradient(135deg,#FFD34D,#FFC107);padding:70px;border-radius:25px;text-align:center;">
+
+<h2 style="color:#5F4300;font-size:42px;margin-bottom:25px;">
+
+Trải nghiệm Smart Canteen ngay hôm nay
+
+</h2>
+
+<p style="font-size:20px;max-width:800px;margin:auto;margin-bottom:40px;">
+
+Hãy cùng Smart Canteen xây dựng mô hình căn tin thông minh, hiện đại và tiện lợi hơn cho sinh viên, căn tin và nhà trường. Chuyển đổi số bắt đầu từ những thay đổi nhỏ nhưng mang lại giá trị lớn.
+
+</p>
+
+<a href="https://drive.google.com/your-apk-link"
+
+style="display:inline-block;
+padding:18px 45px;
+background:white;
+color:#C58A00;
+text-decoration:none;
+font-weight:700;
+border-radius:50px;
+font-size:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);">
+
+📱 Tải ứng dụng Smart Canteen
+
+</a>
+
+</section>
+
+</section>
+
+</div>
+
+<footer>
+
+<p>
+
+© 2026 Smart Canteen | Website truyền thông thương hiệu
+
+</p>
+
+</footer>
+
+</body>
+
+</html>
